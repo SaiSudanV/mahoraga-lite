@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-04-08T14:29:02.919172",
+  "count": 1,
+  "proposals": [
+    {
+      "id": "nsu-79f17508",
+      "tier": 3,
+      "type": "architecture",
+      "title": "Reset Collapsed LTC Tau Parameters",
+      "description": "Reinitialize tau in layers [1]",
+      "reasoning": "Layers [1] have collapsed tau distributions (std < 0.01). This means these LTC cells are not adapting their time constants to input, effectively behaving as static FFN layers. Reinitializing tau will restore adaptive dynamics.",
+      "current_value": {
+        "collapsed_layers": [
+          1
+        ],
+        "action": "none"
+      },
+      "proposed_value": {
+        "collapsed_layers": [
+          1
+        ],
+        "action": "reinitialize_tau",
+        "new_tau_mean": 1.0,
+        "new_tau_std": 0.5
+      },
+      "risk_level": "high",
+      "estimated_impact": "Restored adaptive computation; may temporarily increase loss",
+      "rollback_plan": "Restore tau parameters from pre-modification checkpoint",
+      "status": "pending",
+      "timestamp": "2026-04-08T14:29:02.919172",
+      "analysis_context": {}
+    }
+  ]
+}
